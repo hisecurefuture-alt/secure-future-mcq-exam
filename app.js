@@ -5,6 +5,7 @@
   const questionDuration = 30;
   const letters = ["A", "B", "C", "D"];
   const byId = (id) => document.getElementById(id);
+  let questionBank = QUESTIONS;
   const state = {
     index: 0,
     answers: new Map(),
@@ -16,11 +17,15 @@
     finished: false
   };
 
-  if (!Array.isArray(QUESTIONS) || QUESTIONS.length === 0 || QUESTIONS.some((item) =>
-    !Array.isArray(item) || item.length < 5 || !Array.isArray(item[1]) || item[1].length !== 4 ||
-    !Number.isInteger(item[2]) || item[2] < 0 || item[2] > 3)) {
-    throw new Error("The question bank must contain questions with four options and a correct option index from 0 to 3.");
+  function validateQuestionBank(items) {
+    if (!Array.isArray(items) || items.length === 0 || items.some((item) =>
+      !Array.isArray(item) || item.length < 5 || typeof item[0] !== "string" || !item[0].trim() ||
+      !Array.isArray(item[1]) || item[1].length !== 4 || item[1].some((option) => typeof option !== "string" || !option.trim()) ||
+      !Number.isInteger(item[2]) || item[2] < 0 || item[2] > 3 || typeof item[3] !== "string" || !item[3].trim())) {
+      throw new Error("The question bank must contain questions with four options, a correct answer and an explanation.");
+    }
   }
+  validateQuestionBank(questionBank);
 
   const formatTime = (seconds) => {
     const safeSeconds = Math.max(0, Math.ceil(seconds));
@@ -29,10 +34,10 @@
   const remaining = (deadline) => Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
 
   function renderQuestion() {
-    const [text, options, correctIndex, explanation, topic] = QUESTIONS[state.index];
+    const [text, options, correctIndex, explanation, topic] = questionBank[state.index];
     const selectedIndex = state.answers.get(state.index);
     byId("qnum").textContent = String(state.index + 1).padStart(2, "0");
-    byId("qtotal").textContent = `/ ${String(QUESTIONS.length).padStart(2, "0")}`;
+    byId("qtotal").textContent = `/ ${String(questionBank.length).padStart(2, "0")}`;
     byId("topic").textContent = topic.toUpperCase();
     byId("question").textContent = text;
     byId("options").replaceChildren();
@@ -58,7 +63,7 @@
     renderFeedback(selectedIndex, correctIndex, options, explanation, topic);
 
     byId("prev").disabled = state.index === 0;
-    byId("next").querySelector("span").textContent = state.index === QUESTIONS.length - 1 ? "Review & Submit" : "Save & Next";
+    byId("next").querySelector("span").textContent = state.index === questionBank.length - 1 ? "Review & Submit" : "Save & Next";
     const isMarked = state.marked.has(state.index);
     byId("mark").classList.toggle("is-marked", isMarked);
     byId("mark").setAttribute("aria-pressed", String(isMarked));
@@ -92,7 +97,7 @@
   function renderPalette() {
     const palette = byId("palette");
     palette.replaceChildren();
-    QUESTIONS.forEach((_, questionIndex) => {
+    questionBank.forEach((_, questionIndex) => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "qdot";
@@ -109,9 +114,9 @@
 
   function renderStats() {
     const answered = state.answers.size;
-    const percent = Math.round(answered / QUESTIONS.length * 100);
+    const percent = Math.round(answered / questionBank.length * 100);
     byId("answered").textContent = answered;
-    byId("remaining").textContent = QUESTIONS.length - answered;
+    byId("remaining").textContent = questionBank.length - answered;
     byId("marked").textContent = state.marked.size;
     byId("progress").style.width = `${percent}%`;
     byId("progress-label").textContent = `${percent}%`;
@@ -123,7 +128,7 @@
   }
 
   function goTo(questionIndex) {
-    if (state.finished || questionIndex < 0 || questionIndex >= QUESTIONS.length) return;
+    if (state.finished || questionIndex < 0 || questionIndex >= questionBank.length) return;
     state.index = questionIndex;
     resetQuestionClock();
     renderQuestion();
@@ -131,7 +136,7 @@
 
   function advance() {
     byId("confirm").classList.add("hidden");
-    if (state.index < QUESTIONS.length - 1) {
+    if (state.index < questionBank.length - 1) {
       goTo(state.index + 1);
     } else {
       finish(true);
@@ -165,7 +170,7 @@
 
   function askSubmit() {
     if (state.finished) return;
-    const unanswered = QUESTIONS.length - state.answers.size;
+    const unanswered = questionBank.length - state.answers.size;
     const marked = state.marked.size;
     const details = [];
     if (unanswered) details.push(`${unanswered} unanswered`);
@@ -185,24 +190,24 @@
     byId("exam").classList.add("hidden");
     byId("result").classList.remove("hidden");
 
-    const correct = QUESTIONS.reduce((count, item, questionIndex) =>
+    const correct = questionBank.reduce((count, item, questionIndex) =>
       count + (state.answers.get(questionIndex) === item[2] ? 1 : 0), 0);
     const attempted = state.answers.size;
     const wrong = attempted - correct;
-    const unanswered = QUESTIONS.length - attempted;
+    const unanswered = questionBank.length - attempted;
     const score = correct - wrong * 0.25;
     const formatMarks = (value) => value.toFixed(2).replace(/\.?0+$/, "");
-    const percentage = score / QUESTIONS.length * 100;
-    byId("score").textContent = `${formatMarks(score)} / ${QUESTIONS.length}`;
+    const percentage = score / questionBank.length * 100;
+    byId("score").textContent = `${formatMarks(score)} / ${questionBank.length}`;
     byId("percentage").textContent = `${formatMarks(percentage)}% · Correct +1 / Wrong −0.25`;
     byId("right").textContent = correct;
     byId("wrong").textContent = wrong;
     byId("unanswered").textContent = unanswered;
     byId("attempted").textContent = attempted;
-    const resultSummary = `${correct} correct, ${wrong} incorrect, ${unanswered} unanswered; net score ${formatMarks(score)} out of ${QUESTIONS.length}.`;
+    const resultSummary = `${correct} correct, ${wrong} incorrect, ${unanswered} unanswered; net score ${formatMarks(score)} out of ${questionBank.length}.`;
     byId("summary").textContent = automatic
       ? `Your examination was submitted automatically. ${resultSummary}`
-      : `You answered ${attempted} of ${QUESTIONS.length} questions. ${resultSummary}`;
+      : `You answered ${attempted} of ${questionBank.length} questions. ${resultSummary}`;
     renderReview();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -211,7 +216,7 @@
     const filter = byId("review-filter").value;
     const list = byId("review");
     list.replaceChildren();
-    QUESTIONS.forEach(([text, options, correctIndex, explanation, topic], questionIndex) => {
+    questionBank.forEach(([text, options, correctIndex, explanation, topic], questionIndex) => {
       const selectedIndex = state.answers.get(questionIndex);
       const isCorrect = selectedIndex === correctIndex;
       const reviewClass = isCorrect ? "review-correct" : selectedIndex === undefined ? "review-unanswered" : "review-wrong";
@@ -255,13 +260,30 @@
     }
   }
 
-  byId("welcome-count").textContent = `${QUESTIONS.length} MCQs`;
-  byId("palette-count").textContent = QUESTIONS.length;
-  byId("qtotal").textContent = `/ ${String(QUESTIONS.length).padStart(2, "0")}`;
-  byId("remaining").textContent = QUESTIONS.length;
+  function setImportedQuestions(items, fileName) {
+    if (state.started) throw new Error("Import a PDF before starting the examination.");
+    validateQuestionBank(items);
+    questionBank = items;
+    state.index = 0;
+    state.answers.clear();
+    state.marked.clear();
+    byId("welcome-count").textContent = `${items.length} MCQs`;
+    byId("palette-count").textContent = items.length;
+    byId("qtotal").textContent = `/ ${String(items.length).padStart(2, "0")}`;
+    byId("remaining").textContent = items.length;
+    byId("progress").style.width = "0%";
+    byId("progress-label").textContent = "0%";
+    byId("pdf-status").className = "pdf-status success";
+    byId("pdf-status").textContent = `${items.length} questions imported from ${fileName}. They will replace the sample paper for this attempt.`;
+  }
+
+  byId("welcome-count").textContent = `${questionBank.length} MCQs`;
+  byId("palette-count").textContent = questionBank.length;
+  byId("qtotal").textContent = `/ ${String(questionBank.length).padStart(2, "0")}`;
+  byId("remaining").textContent = questionBank.length;
   byId("start").addEventListener("click", start);
   byId("prev").addEventListener("click", () => goTo(state.index - 1));
-  byId("next").addEventListener("click", () => state.index === QUESTIONS.length - 1 ? askSubmit() : goTo(state.index + 1));
+  byId("next").addEventListener("click", () => state.index === questionBank.length - 1 ? askSubmit() : goTo(state.index + 1));
   byId("mark").addEventListener("click", () => {
     if (state.marked.has(state.index)) state.marked.delete(state.index);
     else state.marked.add(state.index);
@@ -272,4 +294,27 @@
   byId("confirmSubmit").addEventListener("click", () => finish(false));
   byId("review-filter").addEventListener("change", renderReview);
   byId("retake").addEventListener("click", () => window.location.reload());
+  byId("import-pdf").addEventListener("click", () => byId("pdf-file").click());
+  byId("pdf-file").addEventListener("change", async (event) => {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    if (!file) return;
+
+    const button = byId("import-pdf");
+    const status = byId("pdf-status");
+    button.disabled = true;
+    status.className = "pdf-status loading";
+    status.textContent = `Reading ${file.name} locally…`;
+    try {
+      const { importMcqPdf } = await import("./pdf-import.mjs");
+      const imported = await importMcqPdf(file);
+      setImportedQuestions(imported, file.name);
+    } catch (error) {
+      status.className = "pdf-status error";
+      status.textContent = error instanceof Error ? error.message : "The PDF could not be imported.";
+    } finally {
+      button.disabled = false;
+      input.value = "";
+    }
+  });
 })();

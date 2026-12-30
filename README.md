@@ -4,7 +4,9 @@ A no-dependency, static computer-based test for CA Foundation Business Economics
 
 ## Run locally
 
-Open `index.html` in a browser, or serve this directory with any static file server. No build step, account, API key or backend is needed.
+Open `index.html` in a browser for the built-in paper, or serve this directory with any static file server to enable PDF imports (the PDF worker needs HTTP). No build step, account, API key or backend is needed.
+
+Run the PDF text-parser tests with `node --test tests/pdf-import.test.mjs`.
 
 ## Question bank
 
@@ -24,6 +26,7 @@ The correct-option index is zero-based (`0` through `3`). Every question must ha
 - The overall timer submits the paper automatically when it expires.
 - Scoring is +1 for a correct answer, −0.25 for an incorrect answer, and 0 for an unanswered question.
 - Selecting an answer immediately shows whether it is correct, the correct option, and its explanation.
+- Before starting, import a text-based MCQ PDF with four labelled options per question and a marked correct option or numbered answer key. PDF text is extracted in-browser; scanned/image-only PDFs and OCR are not supported. PDF.js 6.5.438 (Apache 2.0) is bundled locally and PDF contents are not uploaded.
 - Responses and review marks remain in memory for the active page session; no candidate data is sent to a server.
 - Results show the net score, correct/incorrect/unanswered counts, correct answer, and explanation for each question.
 

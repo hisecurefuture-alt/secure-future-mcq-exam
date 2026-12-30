@@ -102,6 +102,11 @@
         <div><span class="briefing-icon">▦</span><span><small>QUESTION PAPER</small><strong id="welcome-count">100 MCQs</strong></span></div>
       </div>
       <p class="modal-note">The overall timer starts when you begin. Your response is kept in this browser session; no account or external service is required.</p>
+      <div class="pdf-import">
+        <input class="hidden" id="pdf-file" type="file" accept="application/pdf,.pdf">
+        <button class="button button-quiet import-button" id="import-pdf" type="button">Import MCQ PDF</button>
+        <p id="pdf-status" class="pdf-status" role="status">Use a text-based PDF with four labelled options and a marked correct answer or answer key. Scanned/image-only PDFs are not supported.</p>
+      </div>
       <p class="scoring-policy">SCORING <span>Correct +1</span><span>Incorrect −0.25</span><span>Unanswered 0</span></p>
       <button class="button button-primary start-button" id="start" type="button">Enter Examination Hall <span>→</span></button>
       <div class="modal-signoff">HOSTED BY SECURE FUTURE <span>·</span> PRESENTED BY LOVE PANDEY</div>
