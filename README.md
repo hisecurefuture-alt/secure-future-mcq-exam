@@ -27,4 +27,4 @@ The correct-option index is zero-based (`0` through `3`). Every question must ha
 
 ## GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` enables GitHub Pages and deploys the repository root whenever a commit is pushed to `main`.
+Enable **Settings → Pages → Build and deployment → Source: GitHub Actions** once for the repository. After that, the workflow in `.github/workflows/pages.yml` deploys the repository root on every push to `main`.
