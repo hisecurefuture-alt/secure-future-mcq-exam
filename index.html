@@ -66,7 +66,7 @@
           <span><i class="legend-box review-key"></i>Review</span>
         </div>
         <button class="button button-submit" id="submit" type="button">Submit Examination <span>→</span></button>
-        <div class="exam-note"><span class="note-icon" aria-hidden="true">i</span><p><strong>Examination notice</strong><br>Each question has 30 seconds. On expiry, the next question opens automatically. The paper submits automatically when overall time ends.</p></div>
+        <div class="exam-note"><span class="note-icon" aria-hidden="true">i</span><p><strong>Examination notice</strong><br>Each question has 30 seconds. Wrong answers deduct 0.25 marks; unanswered questions score 0. The paper submits automatically when overall time ends.</p></div>
       </aside>
     </div>
     <footer class="exam-footer"><span>SECURE FUTURE <b>·</b> PROFESSIONAL MOCK ASSESSMENT</span><span>Presented by <strong>LOVE Pandey</strong></span></footer>
@@ -76,9 +76,10 @@
     <section class="panel result-panel">
       <div class="result-heading"><div class="result-seal" aria-hidden="true">✓</div><div><div class="eyebrow">ASSESSMENT REPORT</div><h1>Examination complete</h1><p id="summary"></p></div></div>
       <div class="score-overview">
-        <div class="score-main"><span>YOUR SCORE</span><strong id="score">0 / 100</strong><small id="percentage">0%</small></div>
+        <div class="score-main"><span>NET SCORE</span><strong id="score">0 / 100</strong><small id="percentage">0% · Correct +1 / Wrong −0.25</small></div>
         <div class="score-stat"><strong id="right">0</strong><span>CORRECT</span></div>
-        <div class="score-stat"><strong id="incorrect">0</strong><span>INCORRECT / SKIPPED</span></div>
+        <div class="score-stat"><strong id="wrong">0</strong><span>INCORRECT</span></div>
+        <div class="score-stat"><strong id="unanswered">0</strong><span>UNANSWERED</span></div>
         <div class="score-stat"><strong id="attempted">0</strong><span>ATTEMPTED</span></div>
       </div>
       <div class="review-heading"><div><div class="eyebrow">ANSWER KEY</div><h2>Review &amp; explanations</h2></div><label class="filter-label" for="review-filter">Show <select id="review-filter"><option value="all">All questions</option><option value="incorrect">Incorrect / skipped</option><option value="correct">Correct only</option></select></label></div>
@@ -100,6 +101,7 @@
         <div><span class="briefing-icon">▦</span><span><small>QUESTION PAPER</small><strong id="welcome-count">100 MCQs</strong></span></div>
       </div>
       <p class="modal-note">The overall timer starts when you begin. Your response is kept in this browser session; no account or external service is required.</p>
+      <p class="scoring-policy">SCORING <span>Correct +1</span><span>Incorrect −0.25</span><span>Unanswered 0</span></p>
       <button class="button button-primary start-button" id="start" type="button">Enter Examination Hall <span>→</span></button>
       <div class="modal-signoff">HOSTED BY SECURE FUTURE <span>·</span> PRESENTED BY LOVE PANDEY</div>
     </section>

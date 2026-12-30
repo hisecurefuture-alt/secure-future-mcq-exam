@@ -160,15 +160,21 @@
     const correct = QUESTIONS.reduce((count, item, questionIndex) =>
       count + (state.answers.get(questionIndex) === item[2] ? 1 : 0), 0);
     const attempted = state.answers.size;
-    const percentage = Math.round(correct / QUESTIONS.length * 100);
-    byId("score").textContent = `${correct} / ${QUESTIONS.length}`;
-    byId("percentage").textContent = `${percentage}%`;
+    const wrong = attempted - correct;
+    const unanswered = QUESTIONS.length - attempted;
+    const score = correct - wrong * 0.25;
+    const formatMarks = (value) => value.toFixed(2).replace(/\.?0+$/, "");
+    const percentage = score / QUESTIONS.length * 100;
+    byId("score").textContent = `${formatMarks(score)} / ${QUESTIONS.length}`;
+    byId("percentage").textContent = `${formatMarks(percentage)}% · Correct +1 / Wrong −0.25`;
     byId("right").textContent = correct;
-    byId("incorrect").textContent = QUESTIONS.length - correct;
+    byId("wrong").textContent = wrong;
+    byId("unanswered").textContent = unanswered;
     byId("attempted").textContent = attempted;
+    const resultSummary = `${correct} correct, ${wrong} incorrect, ${unanswered} unanswered; net score ${formatMarks(score)} out of ${QUESTIONS.length}.`;
     byId("summary").textContent = automatic
-      ? `Your examination was submitted automatically. You answered ${attempted} of ${QUESTIONS.length} questions.`
-      : `You answered ${attempted} of ${QUESTIONS.length} questions. Your result and explanations are shown below.`;
+      ? `Your examination was submitted automatically. ${resultSummary}`
+      : `You answered ${attempted} of ${QUESTIONS.length} questions. ${resultSummary}`;
     renderReview();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -180,18 +186,20 @@
     QUESTIONS.forEach(([text, options, correctIndex, explanation, topic], questionIndex) => {
       const selectedIndex = state.answers.get(questionIndex);
       const isCorrect = selectedIndex === correctIndex;
+      const reviewClass = isCorrect ? "review-correct" : selectedIndex === undefined ? "review-unanswered" : "review-wrong";
       if (filter === "correct" && !isCorrect) return;
       if (filter === "incorrect" && isCorrect) return;
 
       const card = document.createElement("article");
-      card.className = `review-card ${isCorrect ? "review-correct" : "review-wrong"}`;
+      card.className = `review-card ${reviewClass}`;
       const top = document.createElement("div");
       top.className = "review-topline";
       const heading = document.createElement("h3");
       heading.textContent = `Q${questionIndex + 1}. ${text}`;
       const status = document.createElement("span");
-      status.className = `answer-status ${isCorrect ? "correct" : "incorrect"}`;
-      status.textContent = isCorrect ? "CORRECT" : "REVIEW";
+      const isUnanswered = selectedIndex === undefined;
+      status.className = `answer-status ${isCorrect ? "correct" : isUnanswered ? "unanswered" : "incorrect"}`;
+      status.textContent = isCorrect ? "CORRECT · +1" : isUnanswered ? "UNANSWERED · 0" : "INCORRECT · −0.25";
       top.append(heading, status);
 
       const answers = document.createElement("div");
