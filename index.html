@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09111e">
+  <meta name="description" content="Secure Future presents a professional CA Foundation Business Economics mock examination.">
+  <title>Secure Future | Business Economics Mock Examination</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="questions.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Secure Future examination portal">
+      <span class="brand-mark" aria-hidden="true">SF</span>
+      <span class="brand-copy"><strong>SECURE <em>FUTURE</em></strong><small>EXAMINATION PORTAL</small></span>
+    </a>
+    <div class="session-label"><span class="live-dot"></span> MOCK ASSESSMENT <i></i> CA FOUNDATION</div>
+    <div class="candidate"><span class="candidate-icon" aria-hidden="true">LP</span><span><small>CANDIDATE</small><strong>LOVE Pandey</strong></span></div>
+  </header>
+
+  <main class="shell" id="exam">
+    <section class="exam-heading">
+      <div>
+        <div class="eyebrow">SECURE FUTURE PRESENTS <span>·</span> BUSINESS ECONOMICS</div>
+        <h1>Examination Hall</h1>
+        <p class="intro">Read each question carefully. Your progress is saved as you move through the paper.</p>
+      </div>
+      <div class="timers" aria-label="Examination timers">
+        <div class="timer-card overall-card"><span class="timer-icon" aria-hidden="true">◷</span><div><small>TIME REMAINING</small><strong id="overall">100:00</strong></div></div>
+        <div class="timer-card question-card"><span class="timer-icon" aria-hidden="true">◴</span><div><small>QUESTION TIMER</small><strong id="perq">00:30</strong></div></div>
+      </div>
+    </section>
+
+    <div class="exam-layout">
+      <section class="panel question-panel" aria-live="polite">
+        <div class="question-meta">
+          <div class="question-count">QUESTION <strong id="qnum">01</strong><span id="qtotal">/ 100</span></div>
+          <div class="meta-right"><span class="topic-chip" id="topic">BUSINESS ECONOMICS</span><span class="single-chip">SINGLE CORRECT</span></div>
+        </div>
+        <div class="question-content">
+          <h2 id="question"></h2>
+          <div class="options" id="options" role="group" aria-label="Answer options"></div>
+        </div>
+        <div class="question-actions">
+          <button class="button button-quiet" id="prev" type="button">← <span>Previous</span></button>
+          <button class="button button-mark" id="mark" type="button">☆ <span>Mark for review</span></button>
+          <button class="button button-primary" id="next" type="button"><span>Save &amp; Next</span> →</button>
+        </div>
+      </section>
+
+      <aside class="panel sidebar" aria-label="Question palette">
+        <div class="side-heading"><div><h2>Question Palette</h2><p>Jump to any question</p></div><span class="palette-count" id="palette-count">100</span></div>
+        <div class="completion"><div class="completion-label"><span>Paper progress</span><strong id="progress-label">0%</strong></div><div class="progress-track"><span id="progress"></span></div></div>
+        <div class="stats">
+          <div class="stat"><strong id="answered">0</strong><span>ANSWERED</span></div>
+          <div class="stat"><strong id="remaining">100</strong><span>UNANSWERED</span></div>
+          <div class="stat"><strong id="marked">0</strong><span>FOR REVIEW</span></div>
+        </div>
+        <div class="palette" id="palette" aria-label="Questions"></div>
+        <div class="legend">
+          <span><i class="legend-box answered-key"></i>Answered</span>
+          <span><i class="legend-box current-key"></i>Current</span>
+          <span><i class="legend-box review-key"></i>Review</span>
+        </div>
+        <button class="button button-submit" id="submit" type="button">Submit Examination <span>→</span></button>
+        <div class="exam-note"><span class="note-icon" aria-hidden="true">i</span><p><strong>Examination notice</strong><br>Each question has 30 seconds. On expiry, the next question opens automatically. The paper submits automatically when overall time ends.</p></div>
+      </aside>
+    </div>
+    <footer class="exam-footer"><span>SECURE FUTURE <b>·</b> PROFESSIONAL MOCK ASSESSMENT</span><span>Presented by <strong>LOVE Pandey</strong></span></footer>
+  </main>
+
+  <main class="shell result-shell hidden" id="result">
+    <section class="panel result-panel">
+      <div class="result-heading"><div class="result-seal" aria-hidden="true">✓</div><div><div class="eyebrow">ASSESSMENT REPORT</div><h1>Examination complete</h1><p id="summary"></p></div></div>
+      <div class="score-overview">
+        <div class="score-main"><span>YOUR SCORE</span><strong id="score">0 / 100</strong><small id="percentage">0%</small></div>
+        <div class="score-stat"><strong id="right">0</strong><span>CORRECT</span></div>
+        <div class="score-stat"><strong id="incorrect">0</strong><span>INCORRECT / SKIPPED</span></div>
+        <div class="score-stat"><strong id="attempted">0</strong><span>ATTEMPTED</span></div>
+      </div>
+      <div class="review-heading"><div><div class="eyebrow">ANSWER KEY</div><h2>Review &amp; explanations</h2></div><label class="filter-label" for="review-filter">Show <select id="review-filter"><option value="all">All questions</option><option value="incorrect">Incorrect / skipped</option><option value="correct">Correct only</option></select></label></div>
+      <div class="review-list" id="review"></div>
+      <button class="button button-primary retake" id="retake" type="button">Start a new attempt ↻</button>
+    </section>
+    <footer class="exam-footer"><span>SECURE FUTURE <b>·</b> BUSINESS ECONOMICS MOCK ASSESSMENT</span><span>Presented by <strong>LOVE Pandey</strong></span></footer>
+  </main>
+
+  <div class="overlay" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <section class="modal welcome-modal">
+      <div class="modal-brand"><span class="brand-mark">SF</span><span>SECURE FUTURE</span></div>
+      <div class="eyebrow">OFFICIAL MOCK ASSESSMENT</div>
+      <h2 id="welcome-title">Welcome, <span>LOVE Pandey</span></h2>
+      <p class="modal-subtitle">CA Foundation · Business Economics</p>
+      <div class="briefing">
+        <div><span class="briefing-icon">◷</span><span><small>OVERALL DURATION</small><strong>100 minutes</strong></span></div>
+        <div><span class="briefing-icon">◴</span><span><small>PER QUESTION</small><strong>30 seconds</strong></span></div>
+        <div><span class="briefing-icon">▦</span><span><small>QUESTION PAPER</small><strong id="welcome-count">100 MCQs</strong></span></div>
+      </div>
+      <p class="modal-note">The overall timer starts when you begin. Your response is kept in this browser session; no account or external service is required.</p>
+      <button class="button button-primary start-button" id="start" type="button">Enter Examination Hall <span>→</span></button>
+      <div class="modal-signoff">HOSTED BY SECURE FUTURE <span>·</span> PRESENTED BY LOVE PANDEY</div>
+    </section>
+  </div>
+
+  <div class="overlay hidden" id="confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <section class="modal confirm-modal">
+      <div class="confirm-symbol">?</div><h2 id="confirm-title">Submit your examination?</h2>
+      <p id="confirmtext"></p>
+      <div class="confirm-actions"><button class="button button-quiet" id="cancel" type="button">Continue examination</button><button class="button button-submit" id="confirmSubmit" type="button">Submit now</button></div>
+    </section>
+  </div>
+</body>
+</html>
