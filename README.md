@@ -23,6 +23,7 @@ The correct-option index is zero-based (`0` through `3`). Every question must ha
 - A question timer advances to the next question; timeout on the final question submits automatically.
 - The overall timer submits the paper automatically when it expires.
 - Scoring is +1 for a correct answer, −0.25 for an incorrect answer, and 0 for an unanswered question.
+- Selecting an answer immediately shows whether it is correct, the correct option, and its explanation.
 - Responses and review marks remain in memory for the active page session; no candidate data is sent to a server.
 - Results show the net score, correct/incorrect/unanswered counts, correct answer, and explanation for each question.
 

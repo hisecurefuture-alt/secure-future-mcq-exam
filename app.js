@@ -29,7 +29,8 @@
   const remaining = (deadline) => Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
 
   function renderQuestion() {
-    const [text, options, , , topic] = QUESTIONS[state.index];
+    const [text, options, correctIndex, explanation, topic] = QUESTIONS[state.index];
+    const selectedIndex = state.answers.get(state.index);
     byId("qnum").textContent = String(state.index + 1).padStart(2, "0");
     byId("qtotal").textContent = `/ ${String(QUESTIONS.length).padStart(2, "0")}`;
     byId("topic").textContent = topic.toUpperCase();
@@ -39,8 +40,12 @@
     options.forEach((label, optionIndex) => {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = `option${state.answers.get(state.index) === optionIndex ? " selected" : ""}`;
-      button.setAttribute("aria-pressed", String(state.answers.get(state.index) === optionIndex));
+      const isSelected = selectedIndex === optionIndex;
+      button.className = `option${isSelected ? " selected" : ""}`;
+      if (selectedIndex !== undefined && optionIndex === correctIndex) button.classList.add("is-correct");
+      if (isSelected && selectedIndex !== correctIndex) button.classList.add("is-wrong");
+      button.setAttribute("aria-pressed", String(isSelected));
+      button.setAttribute("aria-label", `${letters[optionIndex]}. ${label}${selectedIndex !== undefined && optionIndex === correctIndex ? ", correct answer" : ""}${isSelected && selectedIndex !== correctIndex ? ", your answer" : ""}`);
       button.innerHTML = `<span class="option-letter">${letters[optionIndex]}</span><span class="option-label"></span>`;
       button.querySelector(".option-label").textContent = label;
       button.addEventListener("click", () => {
@@ -50,6 +55,7 @@
       });
       byId("options").append(button);
     });
+    renderFeedback(selectedIndex, correctIndex, options, explanation, topic);
 
     byId("prev").disabled = state.index === 0;
     byId("next").querySelector("span").textContent = state.index === QUESTIONS.length - 1 ? "Review & Submit" : "Save & Next";
@@ -59,6 +65,28 @@
     byId("mark").querySelector("span").textContent = isMarked ? "Remove review mark" : "Mark for review";
     renderPalette();
     renderStats();
+  }
+
+  function renderFeedback(selectedIndex, correctIndex, options, explanation, topic) {
+    const feedback = byId("feedback");
+    feedback.replaceChildren();
+    feedback.className = "answer-feedback hidden";
+    if (selectedIndex === undefined) return;
+
+    const isCorrect = selectedIndex === correctIndex;
+    feedback.className = `answer-feedback ${isCorrect ? "is-correct" : "is-wrong"}`;
+    const heading = document.createElement("strong");
+    heading.className = "feedback-heading";
+    heading.textContent = isCorrect ? "Correct · +1 mark" : "Incorrect · −0.25 mark";
+    const answer = document.createElement("p");
+    answer.className = "feedback-answer";
+    answer.textContent = `Correct answer: ${letters[correctIndex]}. ${options[correctIndex]}`;
+    const detail = document.createElement("p");
+    detail.className = "feedback-explanation";
+    const topicLabel = document.createElement("strong");
+    topicLabel.textContent = `${topic} · `;
+    detail.append(topicLabel, document.createTextNode(explanation));
+    feedback.append(heading, answer, detail);
   }
 
   function renderPalette() {
